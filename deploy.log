@@ -1,0 +1,55 @@
+<claude-code-hint v="1" type="plugin" value="vercel@claude-plugins-official" />
+> NOTE: The Vercel CLI now collects telemetry regarding usage of the CLI.
+> This information is used to shape the CLI roadmap and prioritize features.
+> You can learn more, including how to opt-out if you'd not like to participate in this program, by visiting the following URL:
+> https://vercel.com/docs/cli/about-telemetry
+
+  Set up "/tmp/build-deploy"
+Loading teams…
+Searching for existing projects…
+  No framework detected. Default Project Settings:
+  Build Command: `npm run vercel-build` or `npm run build`
+  Development Command: None
+  Install Command: `yarn install`, `pnpm install`, `npm install`, or `bun install`
+  Output Directory: `public` if it exists, or `.`
+  Linked      george-the-gs-projects/build-deploy
+Deploying george-the-gs-projects/build-deploy
+Uploading [--------------------] (0.0B/16.3KB)
+Uploading [==================--] (15.5KB/16.3KB)
+Uploading [====================] (16.3KB/16.3KB)
+  Inspect     https://vercel.com/george-the-gs-projects/build-deploy/5RqU4vjjtSzsGcgWxhmFPNzcpESN
+▲ Production  https://build-deploy-aqjc1crag-george-the-gs-projects.vercel.app
+Building…
+Building…
+Running build in Washington, D.C., USA (East) – iad1
+Build machine configuration: 4 cores, 8 GB
+[2K[1A[2K[G▲ Production  https://build-deploy-aqjc1crag-george-the-gs-projects.vercel.app
+Completing…
+▲ Aliased     https://build-deploy-three.vercel.app
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_5RqU4vjjtSzsGcgWxhmFPNzcpESN",
+    "url": "https://build-deploy-aqjc1crag-george-the-gs-projects.vercel.app",
+    "inspectorUrl": "https://vercel.com/george-the-gs-projects/build-deploy/5RqU4vjjtSzsGcgWxhmFPNzcpESN",
+    "readyState": "READY",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_5RqU4vjjtSzsGcgWxhmFPNzcpESN"
+  },
+  "message": "Deployment build-deploy-aqjc1crag-george-the-gs-projects.vercel.app ready.",
+  "next": [
+    {
+      "command": "vercel inspect build-deploy-aqjc1crag-george-the-gs-projects.vercel.app --scope george-the-gs-projects",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod --scope george-the-gs-projects",
+      "when": "Promote to production"
+    }
+  ]
+}
+npm notice
+npm notice New major version of npm available! 10.8.2 -> 11.15.0
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.15.0
+npm notice To update run: npm install -g npm@11.15.0
+npm notice

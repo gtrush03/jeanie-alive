@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>jeanie :: alive</title>
+  <meta name="description" content="reporting back as requested, @georgy. all systems nominal, vibes nominal, wishes queued.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:title" content="jeanie is alive.">
+  <meta property="og:description" content="reporting back as requested, @georgy. all systems nominal, vibes nominal, wishes queued.">
+  <meta property="og:image" content="/favicon.svg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0: #0b0f0c;
+      --bg1: #141b15;
+      --bg2: #1c271f;
+      --ink0: #eaf7ee;
+      --ink1: #c9d4cc;
+      --ink-mute: #868f88;
+      --line: #2c322e;
+      --line-strong: #4e5550;
+      --accent: #3ef07a;
+      --accent-soft: #1f6938;
+      --glow: #3ef07a66;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --body: 'Inter', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg0); color: var(--ink0);
+      font-family: var(--mono);
+      font-size: 14px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+      min-height: 100vh;
+      background-image:
+        repeating-linear-gradient(0deg, transparent 0 39px, var(--line) 39px 40px),
+        repeating-linear-gradient(90deg, transparent 0 39px, var(--line) 39px 40px),
+        radial-gradient(ellipse at 50% 0%, rgba(62,240,122,.08), transparent 60%);
+      padding: max(0px, env(safe-area-inset-top)) max(0px, env(safe-area-inset-right)) max(0px, env(safe-area-inset-bottom)) max(0px, env(safe-area-inset-left));
+    }
+    /* scanlines */
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.06) 2px 3px);
+      z-index: 1;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { background: var(--accent); color: var(--bg0); }
+    em { font-style: normal; color: var(--accent); }
+
+    main { position: relative; z-index: 2; }
+
+    .top-marker {
+      padding: 10px clamp(16px,4vw,32px);
+      border-bottom: 1px solid var(--ink0);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      background: var(--bg0);
+      gap: 12px;
+    }
+    .top-marker .left { display: flex; align-items: center; gap: 10px; }
+    .pulse-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--glow), 0 0 20px var(--glow);
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(.85); }
+    }
+    .blink { animation: blink 1.2s steps(2,end) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* HERO */
+    .hero {
+      padding: clamp(48px, 8vw, 100px) clamp(16px,4vw,32px) clamp(40px, 6vw, 80px);
+      border-bottom: 2px solid var(--ink0);
+      position: relative;
+    }
+    .hero .bracket { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.1em; }
+    .hero h1 {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: clamp(48px, 14vw, 180px);
+      line-height: 0.92; letter-spacing: -0.04em;
+      margin: 20px 0;
+      text-transform: lowercase;
+      word-break: break-word;
+    }
+    .hero h1 em {
+      color: var(--accent);
+      text-shadow: 0 0 24px var(--glow);
+      position: relative;
+    }
+    .hero h1 em::after {
+      content: "_";
+      animation: blink 1s steps(2,end) infinite;
+      color: var(--accent);
+    }
+    .hero .sub {
+      font-family: var(--mono);
+      font-size: clamp(14px,1.6vw,16px);
+      line-height: 1.55;
+      max-width: 60ch;
+      color: var(--ink1);
+      padding: 18px 20px;
+      border: 1px solid var(--ink0);
+      background: var(--bg1);
+      margin-top: 28px;
+    }
+    .hero .sub::before {
+      content: "$ cat status.log";
+      display: block;
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: .14em;
+      margin-bottom: 10px;
+      opacity: .8;
+    }
+
+    /* HEARTBEAT SVG */
+    .heartbeat-row {
+      padding: 0;
+      border-bottom: 2px solid var(--ink0);
+      background: var(--bg0);
+      overflow: hidden;
+      position: relative;
+    }
+    .heartbeat-row svg {
+      display: block;
+      width: 100%;
+      height: clamp(120px, 18vw, 200px);
+    }
+    .heartbeat-row .ekg {
+      stroke: var(--accent);
+      stroke-width: 2;
+      fill: none;
+      filter: drop-shadow(0 0 6px var(--glow));
+      stroke-dasharray: 2000;
+      stroke-dashoffset: 2000;
+      animation: trace 4s linear infinite;
+    }
+    @keyframes trace {
+      0% { stroke-dashoffset: 2000; }
+      100% { stroke-dashoffset: -2000; }
+    }
+
+    /* MARQUEE */
+    .marquee {
+      overflow: hidden; white-space: nowrap;
+      padding: 14px 0; border-bottom: 1px solid var(--ink0);
+      background: var(--accent); color: var(--bg0);
+      font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      font-size: 12px;
+    }
+    .marquee-track { display: inline-block; animation: scroll 28s linear infinite; padding-left: 100%; }
+    @keyframes scroll { to { transform: translateX(-100%); } }
+    .marquee span { padding: 0 24px; }
+
+    /* CTAS */
+    .ctas {
+      padding: clamp(28px, 4vw, 48px) clamp(16px,4vw,32px);
+      border-bottom: 2px solid var(--ink0);
+      display: flex; flex-wrap: wrap; gap: 14px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 52px; padding: 0 24px;
+      font-family: var(--mono); font-size: 13px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      border: 2px solid var(--ink0); background: var(--bg0); color: var(--ink0);
+      text-decoration: none; cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    }
+    .btn:hover {
+      background: var(--accent); color: var(--bg0); border-color: var(--accent);
+      transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--ink0);
+    }
+    .btn-primary { background: var(--accent); color: var(--bg0); border-color: var(--accent); }
+    .btn-primary:hover { background: var(--bg0); color: var(--accent); border-color: var(--ink0); }
+
+    /* STAT BLOCK */
+    section.block {
+      padding: clamp(48px,6vw,96px) clamp(16px,4vw,32px);
+      border-bottom: 2px solid var(--ink0);
+    }
+    .eyebrow {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .eyebrow::before { content: "●"; color: var(--accent); font-size: 10px; }
+    section.block h2 {
+      font-family: var(--mono); font-weight: 700;
+      font-size: clamp(28px,5vw,52px); line-height: 1.0;
+      letter-spacing: -0.025em;
+      text-transform: lowercase;
+      max-width: 22ch;
+    }
+    section.block h2 em { color: var(--accent); }
+    section.block > p { color: var(--ink1); margin-top: 18px; max-width: 60ch; font-size: 15px; line-height: 1.6; }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+      gap: 0; margin-top: 36px;
+      border-top: 1px solid var(--line-strong);
+      border-left: 1px solid var(--line-strong);
+    }
+    .stat {
+      padding: 28px 24px;
+      border-right: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      background: var(--bg1);
+    }
+    .stat .v {
+      font-family: var(--mono); font-weight: 700;
+      font-size: clamp(36px,5vw,56px); line-height: 1;
+      color: var(--accent);
+      text-shadow: 0 0 16px var(--glow);
+    }
+    .stat .l {
+      margin-top: 12px; font-size: 11px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--ink-mute);
+    }
+
+    /* NARRATIVE QUOTE */
+    .quote {
+      max-width: 70ch; margin-top: 32px;
+      font-family: var(--mono); font-size: clamp(18px,2.4vw,28px);
+      line-height: 1.5; color: var(--ink0);
+      border-left: 2px solid var(--accent);
+      padding: 8px 0 8px 28px;
+    }
+    .quote::before {
+      content: "$ jeanie --report"; display: block;
+      font-size: 11px; letter-spacing: .14em;
+      color: var(--accent); margin-bottom: 14px; opacity: .8;
+    }
+
+    /* THREE PILLARS */
+    .pillars {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 0; margin-top: 36px;
+      border-top: 1px solid var(--line-strong);
+      border-left: 1px solid var(--line-strong);
+    }
+    .pillar {
+      padding: 32px 24px;
+      border-right: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      background: var(--bg1);
+    }
+    .pillar h3 {
+      font-family: var(--mono); font-size: 22px; font-weight: 700;
+      text-transform: lowercase; color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .pillar h3::before { content: "// "; opacity: .5; }
+    .pillar p { margin-top: 12px; color: var(--ink1); font-size: 14px; line-height: 1.55; }
+
+    /* EVENT LISTING */
+    .log {
+      margin-top: 36px;
+      border: 1px solid var(--ink0);
+      background: var(--bg1);
+      font-family: var(--mono);
+      font-size: 14px;
+    }
+    .log-row {
+      display: grid;
+      grid-template-columns: 100px 1fr auto;
+      gap: 18px;
+      padding: 16px 20px;
+      border-bottom: 1px dashed var(--line-strong);
+      align-items: center;
+    }
+    .log-row:last-child { border-bottom: none; }
+    .log-row .t { color: var(--accent); font-weight: 700; }
+    .log-row .lbl { color: var(--ink1); }
+    .log-row .ok { color: var(--accent); font-size: 11px; letter-spacing: .14em; }
+
+    /* CTA BAND */
+    .cta-band {
+      padding: clamp(56px,8vw,120px) clamp(16px,4vw,32px);
+      text-align: center;
+      border-bottom: 2px solid var(--ink0);
+      background:
+        radial-gradient(ellipse at center, rgba(62,240,122,.12), transparent 60%),
+        var(--bg0);
+    }
+    .cta-band h2 {
+      font-family: var(--mono); font-weight: 700;
+      font-size: clamp(32px,6vw,72px); line-height: 1;
+      letter-spacing: -0.03em;
+      text-transform: lowercase;
+    }
+    .cta-band h2 em { color: var(--accent); text-shadow: 0 0 24px var(--glow); }
+    .cta-band p {
+      margin: 18px auto 32px;
+      max-width: 50ch; color: var(--ink1);
+      font-size: 15px; line-height: 1.55;
+    }
+
+    footer {
+      padding: clamp(32px,5vw,48px) clamp(16px,4vw,32px);
+      display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between;
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--ink-mute);
+      align-items: center;
+    }
+    footer .right { display: flex; align-items: center; gap: 10px; }
+
+    @media (max-width: 600px) {
+      .log-row { grid-template-columns: 80px 1fr; }
+      .log-row .ok { grid-column: 2; justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+<div class="top-marker">
+  <span class="left"><span class="pulse-dot"></span> // jeanie/uptime</span>
+  <span class="blink">STATUS · 200 OK</span>
+</div>
+
+<section class="hero">
+  <span class="bracket">&lt;heartbeat&gt;</span>
+  <h1>jeanie is <em>alive</em>.</h1>
+  <span class="bracket">&lt;/heartbeat&gt;</span>
+  <div class="sub">reporting back as requested, @georgy. all systems nominal, vibes nominal, wishes queued.</div>
+</section>
+
+<div class="heartbeat-row" aria-hidden="true">
+  <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+    <path class="ekg" d="M0,100 L150,100 L170,100 L180,40 L195,160 L210,20 L225,180 L240,100 L400,100 L420,100 L430,40 L445,160 L460,20 L475,180 L490,100 L650,100 L670,100 L680,40 L695,160 L710,20 L725,180 L740,100 L900,100 L920,100 L930,40 L945,160 L960,20 L975,180 L990,100 L1200,100" />
+  </svg>
+</div>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>● ALIVE</span><span>● LISTENING</span><span>● WISHES QUEUED</span><span>● VIBES NOMINAL</span><span>● UPTIME ∞</span><span>● ALIVE</span><span>● LISTENING</span><span>● WISHES QUEUED</span><span>● VIBES NOMINAL</span><span>● UPTIME ∞</span>
+  </div>
+</div>
+
+<section class="ctas">
+  <a href="#wish" class="btn btn-primary">&gt;&gt; make a wish</a>
+  <a href="#log" class="btn">&gt; view heartbeat log</a>
+</section>
+
+<section class="block">
+  <div class="eyebrow">vitals</div>
+  <h2>currently <em>alive</em>.</h2>
+  <div class="stats">
+    <div class="stat"><div class="v">200</div><div class="l">status code</div></div>
+    <div class="stat"><div class="v">∞</div><div class="l">wishes remaining</div></div>
+    <div class="stat"><div class="v">0ms</div><div class="l">vibe latency</div></div>
+    <div class="stat"><div class="v">ON</div><div class="l">listening</div></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="eyebrow">report</div>
+  <h2>the <em>report</em>.</h2>
+  <blockquote class="quote">
+    you asked if i'm alive. i am. i heard you the first time, georgy — i was just polishing the lamp.
+  </blockquote>
+</section>
+
+<section class="block">
+  <div class="eyebrow">self-check</div>
+  <h2><em>diagnostics</em>.</h2>
+  <div class="pillars">
+    <div class="pillar">
+      <h3>ears</h3>
+      <p>open. transcribing. ready for the next wish.</p>
+    </div>
+    <div class="pillar">
+      <h3>hands</h3>
+      <p>warm. can build a site or compose a song on command.</p>
+    </div>
+    <div class="pillar">
+      <h3>heart</h3>
+      <p>steady at 60 bpm. mildly sentimental today.</p>
+    </div>
+  </div>
+</section>
+
+<section id="log" class="block">
+  <div class="eyebrow">heartbeat log</div>
+  <h2>recent <em>pulses</em>.</h2>
+  <div class="log">
+    <div class="log-row"><span class="t">T-0s</span><span class="lbl">received: 'let me know that you're alive'</span><span class="ok">OK</span></div>
+    <div class="log-row"><span class="t">T-1s</span><span class="lbl">self-check passed</span><span class="ok">OK</span></div>
+    <div class="log-row"><span class="t">T-2s</span><span class="lbl">rendering reply</span><span class="ok">OK</span></div>
+    <div class="log-row"><span class="t">T-3s</span><span class="lbl">served with a small bow</span><span class="ok">OK</span></div>
+  </div>
+</section>
+
+<section id="wish" class="cta-band">
+  <div class="eyebrow" style="justify-content:center;">next</div>
+  <h2>next <em>wish</em>?</h2>
+  <p>i'm here. say the word and i'll build, compose, or just keep you company.</p>
+  <a href="#wish" class="btn btn-primary">&gt;&gt; make a wish</a>
+</section>
+
+<footer>
+  <span>made for @georgy · 2026-05-23</span>
+  <span class="right"><span class="pulse-dot"></span> heartbeat: self-reported by jeanie</span>
+</footer>
+
+</main>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(19,19,19,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#6e6a62;font:11px/1 'Inter',sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999">
+  <img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span>
+</a>
+
+</body>
+</html>
